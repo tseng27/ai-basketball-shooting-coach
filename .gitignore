@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+tests/fixtures/*.y4m
+# 由 npm run prepare-assets 從 node_modules 複製
+public/mediapipe/
