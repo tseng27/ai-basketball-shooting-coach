@@ -23,6 +23,7 @@ export function renderSettings(root: HTMLElement) {
       <label>AI 運算方式
         <select name="delegate">${opt('auto', '自動（優先 GPU）', s.delegate)}${opt('GPU', 'GPU', s.delegate)}${opt('CPU', 'CPU（相容性最好）', s.delegate)}</select>
       </label>
+ <label class="check"><input type="checkbox" name="voiceEnabled" ${s.voiceEnabled ? 'checked' : ''}/> 語音教練提示</label>
       <label class="check"><input type="checkbox" name="showConfidence" ${s.showConfidence ? 'checked' : ''}/> 在骨架上顯示關鍵點信心度</label>
     </form>
     <p class="tip">更改「AI 運算方式」後需重新開啟 App 才會生效。</p>

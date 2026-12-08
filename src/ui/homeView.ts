@@ -50,12 +50,12 @@ export function renderHome(root: HTMLElement) {
     <section class="info">
       <div><span>相機權限</span><b id="perm">檢查中…</b></div>
       <div><span>AI 模型</span><b id="model"></b></div>
-      <div><span>階段</span><b>第一階段：攝影機＋骨架辨識</b></div>
+      <div><span>功能</span><b>骨架辨識・投籃偵測・AI 教練・訓練紀錄</b></div>
     </section>
     <p class="tip">拍攝建議：手機橫放固定在三腳架，從身體<b>側面</b>拍攝，讓頭到腳踝完整入鏡。</p>
   `);
   root.appendChild(v);
-  $(v, '#start').onclick = () => navigate('training');
+  $(v, '#start').onclick = () => navigate('train');
   $(v, '#history').onclick = () => navigate('history');
   $(v, '#settings').onclick = () => navigate('settings');
   $(v, '#offline').onclick = () => navigate('offline');

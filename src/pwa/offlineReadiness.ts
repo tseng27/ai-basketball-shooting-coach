@@ -114,7 +114,7 @@ export async function checkOfflineReadiness(): Promise<ReadinessReport> {
       if (check.cached && check.sizeOk) report.cachedBytes += e.size;
     }
     const kinds = new Set(report.entries.map((e) => e.kind));
-    const requiredKinds = ['html', 'js', 'css', 'wasm', 'wasm-loader', 'model', 'manifest'];
+    const requiredKinds = ['html', 'js', 'css', 'wasm', 'wasm-loader', 'model', 'manifest', 'audio'];
     const missingKind = requiredKinds.filter((k) => !kinds.has(k));
     if (missingKind.length) report.error = `清單缺少必要資源類型：${missingKind.join(', ')}`;
     report.allCached = !missingKind.length && report.entries.length > 0 && report.entries.every((e) => e.cached && e.sizeOk);

@@ -3,7 +3,9 @@
 手機戶外使用、**沒有網路也能運作**的 AI 投籃動作分析 PWA。
 所有 AI 推論（MediaPipe Pose Landmarker Lite）都在裝置本機執行，模型與 WASM 隨 App 部署並由 Service Worker 快取，執行時不依賴 CDN。
 
-目前進度：**第一階段（PWA、攝影機、離線模型、骨架辨識）**。
+目前進度：第一階段（PWA、攝影機、離線模型、骨架辨識）＋第四階段（AI 教練、訓練紀錄），以及第四階段需要的投籃事件偵測（第二階段核心）。第三階段的自動錄影尚未製作。
+
+線上版：https://tseng27.github.io/ai-basketball-shooting-coach/
 
 ## 開發
 
@@ -53,4 +55,16 @@ npx playwright test            # 需要已安裝 Google Chrome
 | `src/pose/skeletonRenderer.ts` | Canvas 骨架、關節、角度、信心度 |
 | `src/pose/frameStatus.ts` | 人體在畫面狀態、部位超出、影像亮度／對比 |
 | `src/pwa/offlineReadiness.ts` | 離線準備檢查（逐檔比對快取） |
+| `src/analysis/shotDetector.ts` | 投籃事件狀態機（預備→舉球→伸展→出手→跟隨→結束），冷卻時間避免重複計數 |
+| `src/coach/coachRules.ts` | 本機規則引擎：指標參考區間、評分、先優點後改善、個人基準 |
+| `src/coach/voiceCoach.ts` | 本機語音檔播放，同一問題不連續重複 |
+| `src/data/trainingDatabase.ts` | IndexedDB：訓練、每球數據、查詢、刪除、CSV/JSON 匯出 |
+| `scripts/generate-voice.py` | 用 Piper 離線 TTS 產生 `public/audio/*.mp3`（可換成自己錄的聲音） |
 | `sw/sw-template.js` | Service Worker 範本；建置時由 `vite.config.ts` 填入完整檔案清單 |
+
+## 關於分析的限制
+
+- 只分析人體骨架，不辨識球、不判斷進球；命中由使用者每球手動標記。
+- 指標參考區間是常見投籃教學原則整理的一般參考值，不是醫學或科學標準；標記 3 球以上「好球」後改用個人基準。
+- `tests/helpers/synthShot.ts` 產生的是合成骨架，只用來驗證狀態機與存檔流程，不代表真實投籃的辨識準確度。
+- 語音檔由 Piper 中文模型 zh_CN-huayan 產生（大陸口音；模型授權標示為 Unknown，僅建議個人使用，可替換成自己錄音）。

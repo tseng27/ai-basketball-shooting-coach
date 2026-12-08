@@ -1,5 +1,6 @@
 import { loadSettings, saveSettings, type Settings } from './settings';
 import { PoseEngine, type LoadStage } from './pose/poseEngine';
+import { VoiceCoach } from './coach/voiceCoach';
 import { checkOfflineReadiness, type ReadinessReport } from './pwa/offlineReadiness';
 
 export type ModelTest = { status: 'idle' | 'loading' | 'ok' | 'fail'; detail: string };
@@ -10,6 +11,7 @@ type Listener = () => void;
 class AppState {
   settings: Settings = loadSettings();
   engine = new PoseEngine();
+  voice = new VoiceCoach();
   readiness: ReadinessReport | null = null;
   precache: { done: number; total: number } | null = null;
   precacheError: string | null = null;

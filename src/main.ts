@@ -8,7 +8,9 @@ import { renderHistory } from './ui/historyView';
 import { renderTraining } from './ui/trainingView';
 import { toast } from './ui/dom';
 
-import type { Route } from './router';
+import { parseHash, type Route } from './router';
+import { renderTrainPicker } from './ui/trainPickerView';
+import { renderSession } from './ui/sessionView';
 
 type Cleanup = (() => void) | void;
 
@@ -16,17 +18,20 @@ const root = document.getElementById('app')!;
 let cleanup: Cleanup;
 
 function render() {
-  const route = (location.hash.slice(1) || 'home') as Route;
+  const { route, params } = parseHash();
   if (typeof cleanup === 'function') cleanup();
   root.innerHTML = '';
-  const views: Record<Route, (r: HTMLElement) => Cleanup> = {
+  document.getElementById('toast')?.classList.remove('show');
+  const views: Record<Route, (r: HTMLElement, p: URLSearchParams) => Cleanup> = {
     home: renderHome,
+    train: renderTrainPicker,
+    session: renderSession,
     training: renderTraining,
     history: renderHistory,
     settings: renderSettings,
     offline: renderOffline,
   };
-  cleanup = (views[route] ?? renderHome)(root);
+  cleanup = (views[route] ?? renderHome)(root, params);
   window.scrollTo(0, 0);
 }
 

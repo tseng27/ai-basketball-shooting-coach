@@ -1,0 +1,21 @@
+{
+  "session_start": "開始訓練。請從側面完整入鏡。",
+  "person_lost": "請回到畫面中。",
+  "good_extension": "很好，出手手臂有伸直。",
+  "good_elbow": "很好，手肘在球的正下方。",
+  "good_set_elbow": "很好，舉球時手肘角度適當。",
+  "good_knee": "很好，膝蓋彎曲足夠。",
+  "good_leg_drive": "很好，出手時腿有伸直。",
+  "good_follow": "很好，跟隨動作有做完。",
+  "good_balance": "很好，身體保持平衡。",
+  "fix_extension": "出手時，手臂再伸直一點。",
+  "fix_elbow": "手肘放在球的正下方，前臂保持垂直。",
+  "fix_set_elbow": "舉球時，手肘彎曲大約九十度。",
+  "fix_knee_more": "膝蓋再多彎一點，用腿發力。",
+  "fix_knee_less": "膝蓋蹲太深了，稍微淺一點。",
+  "fix_leg_drive": "出手時把腿伸直，力量往上傳。",
+  "fix_follow": "出手後，手腕停在高點久一點。",
+  "fix_balance": "身體保持平衡，不要前傾或後仰。",
+  "baseline_prefix": "跟你的好球相比，",
+  "drill_done": "測驗完成，辛苦了。"
+}
